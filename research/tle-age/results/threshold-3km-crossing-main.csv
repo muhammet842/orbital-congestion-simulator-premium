@@ -1,0 +1,8 @@
+# Not the true error: the newer TLE is only a more recent estimate, so these are differences between two TLEs.
+# 3 km is the app's close-approach threshold (THRESHOLD_KM): under_3km_pct is the share of pairs whose difference stays below it.
+period,group,last_age_median_under_3km_days,median_at_that_age_km,first_age_median_over_3km_days,median_at_first_over_km
+main,LEO,2,2.494,3,4.743
+main,LEO_EXCL_STARLINK,6,2.553,7,3.714
+main,STARLINK,0,1.732,1,9.165
+main,MEO,14,2.843,not within 14 days,
+main,GEO,3,2.644,4,3.924

@@ -80,7 +80,7 @@ Repeats of the same physical event are then merged, the results are sorted by ti
 
 - **What it is:** the sweep lists pairs whose closest approach is **3 km or less** (`THRESHOLD_KM`, [`settings.ts`](../src/orbital/conjunction/settings.ts)).
 - **What it is not:** a collision probability. Real satellite operators compute collision probabilities with each position's **uncertainty** (covariance) and manoeuvre when needed. Public TLEs carry no uncertainty information.
-- **Why 3 km is a screening threshold:** positions computed from public TLEs differ from each other by kilometres: for LEO objects other than Starlink, the median difference is 0.2 km for 1-day-old TLEs and 4 km for 7-day-old ones ([TLE age measurement](../research/tle-age/README.md)). A 3 km pass means "a notable close approach", not "a collision risk". The app's explanatory text says the same.
+- **Why 3 km is a screening threshold:** positions computed from public TLEs differ from each other by kilometres: for LEO objects other than Starlink, the median difference is 0.2 km for 1-day-old TLEs and 3.7 km for 7-day-old ones, and it passes 3 km at 7 days ([TLE age measurement](../research/tle-age/README.md), data from 19 October to 29 November 2026). A 3 km pass means "a notable close approach", not "a collision risk". The app's explanatory text says the same.
 - **Wording in the verification view:** the view that opens when a card is clicked uses careful wording based on the distance, for example "VERY CLOSE (<1 km)" and "UNDER 100 m (ESTIMATE)" ([`verification.ts`](../src/orbital/conjunction/verification.ts)).
 
 ## 8. File map

@@ -150,6 +150,28 @@ export function ageBin(ageDays) {
   return days <= 30 ? '15-30' : '31+';
 }
 
+/** Percentage (0–100) of the values that are below `limit`; NaN for no values. */
+export function percentBelow(values, limit) {
+  if (values.length === 0) return Number.NaN;
+  let below = 0;
+  for (const v of values) if (v < limit) below += 1;
+  return (100 * below) / values.length;
+}
+
+/**
+ * The first age whose median is above `limit`, scanning ages in the given
+ * order ([{ age, median }], e.g. 0–14 days), with the age just before it.
+ * `firstOver` is null when no median goes above the limit.
+ */
+export function firstAgeOver(mediansByAge, limit) {
+  for (let i = 0; i < mediansByAge.length; i += 1) {
+    if (mediansByAge[i].median > limit) {
+      return { firstOver: mediansByAge[i], lastUnder: i > 0 ? mediansByAge[i - 1] : null };
+    }
+  }
+  return { firstOver: null, lastUnder: mediansByAge.at(-1) ?? null };
+}
+
 /** Linear-interpolation quantile (the same rule as Excel's PERCENTILE.INC) of sorted numbers. */
 export function quantile(sorted, q) {
   if (sorted.length === 0) return Number.NaN;
