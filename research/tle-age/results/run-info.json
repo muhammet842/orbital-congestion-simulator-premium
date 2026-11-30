@@ -1,6 +1,9 @@
 {
   "note": "Not the true error: the newer TLE is only a more recent estimate, so these are differences between two TLEs.",
   "split": "2026-10-19",
+  "until": "2026-11-29",
+  "thresholdKm": 3,
+  "satelliteJs": "7.2.0",
   "periods": {
     "main": {
       "days": [
@@ -16,14 +19,173 @@
         "2026-10-30",
         "2026-10-31",
         "2026-11-01",
-        "2026-11-02"
+        "2026-11-02",
+        "2026-11-03",
+        "2026-11-04",
+        "2026-11-05",
+        "2026-11-06",
+        "2026-11-07",
+        "2026-11-08",
+        "2026-11-09",
+        "2026-11-10",
+        "2026-11-11",
+        "2026-11-12",
+        "2026-11-13",
+        "2026-11-14",
+        "2026-11-15",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-21",
+        "2026-11-22",
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29"
       ],
-      "objectsSeen": 28378,
-      "objectsNeverUpdated": 228,
-      "pairs": 1771754,
-      "sgp4Errors": 570,
-      "implausible": 0,
-      "seconds": 27
+      "objectsSeen": 28462,
+      "objectsNeverUpdated": 62,
+      "pairs": 16410491,
+      "sgp4Errors": 35567,
+      "implausible": 2911,
+      "leftCatalog": {
+        "objects": 203,
+        "pairs": 31350,
+        "sgp4Errors": 738,
+        "implausible": 6,
+        "listed": [
+          {
+            "noradId": 45542,
+            "name": "STARLINK-1371",
+            "pairs": 615
+          },
+          {
+            "noradId": 54039,
+            "name": "CZ-2C R/B",
+            "pairs": 595
+          },
+          {
+            "noradId": 45578,
+            "name": "STARLINK-1331",
+            "pairs": 593
+          },
+          {
+            "noradId": 45573,
+            "name": "STARLINK-1321",
+            "pairs": 592
+          },
+          {
+            "noradId": 45100,
+            "name": "STARLINK-1193",
+            "pairs": 581
+          },
+          {
+            "noradId": 46141,
+            "name": "STARLINK-1596",
+            "pairs": 561
+          },
+          {
+            "noradId": 45237,
+            "name": "STARLINK-1270",
+            "pairs": 559
+          },
+          {
+            "noradId": 45589,
+            "name": "STARLINK-1364",
+            "pairs": 557
+          },
+          {
+            "noradId": 45673,
+            "name": "STARLINK-1456",
+            "pairs": 556
+          },
+          {
+            "noradId": 53166,
+            "name": "STARLINK-4110",
+            "pairs": 549
+          },
+          {
+            "noradId": 45567,
+            "name": "STARLINK-1361",
+            "pairs": 546
+          },
+          {
+            "noradId": 53208,
+            "name": "STARLINK-4425",
+            "pairs": 544
+          },
+          {
+            "noradId": 62756,
+            "name": "USA 485",
+            "pairs": 530
+          },
+          {
+            "noradId": 28885,
+            "name": "SYRACUSE 3A",
+            "pairs": 528
+          },
+          {
+            "noradId": 37210,
+            "name": "BEIDOU-2 G4",
+            "pairs": 528
+          },
+          {
+            "noradId": 38091,
+            "name": "BEIDOU-2 G5",
+            "pairs": 528
+          },
+          {
+            "noradId": 41586,
+            "name": "BEIDOU-2 G7",
+            "pairs": 528
+          },
+          {
+            "noradId": 44231,
+            "name": "BEIDOU-2 G8",
+            "pairs": 528
+          },
+          {
+            "noradId": 44927,
+            "name": "STARLINK-1114",
+            "pairs": 528
+          },
+          {
+            "noradId": 45586,
+            "name": "STARLINK-1347",
+            "pairs": 528
+          },
+          {
+            "noradId": 53976,
+            "name": "STARLINK-5134",
+            "pairs": 509
+          },
+          {
+            "noradId": 38953,
+            "name": "BEIDOU-2 G6",
+            "pairs": 496
+          },
+          {
+            "noradId": 45417,
+            "name": "STARLINK-1286",
+            "pairs": 496
+          },
+          {
+            "noradId": 45731,
+            "name": "STARLINK-1465",
+            "pairs": 496
+          },
+          {
+            "noradId": 46457,
+            "name": "JILIN-1 GAOFEN 3E",
+            "pairs": 496
+          }
+        ]
+      },
+      "seconds": 106
     },
     "early": {
       "days": [
@@ -80,7 +242,140 @@
       "pairs": 8321979,
       "sgp4Errors": 24056,
       "implausible": 11035,
-      "seconds": 152
+      "leftCatalog": {
+        "objects": 5241,
+        "pairs": 182531,
+        "sgp4Errors": 30,
+        "implausible": 0,
+        "listed": [
+          {
+            "noradId": 39073,
+            "name": "GLOBALSTAR M093",
+            "pairs": 946
+          },
+          {
+            "noradId": 51827,
+            "name": "2022-019D",
+            "pairs": 946
+          },
+          {
+            "noradId": 39074,
+            "name": "GLOBALSTAR M094",
+            "pairs": 903
+          },
+          {
+            "noradId": 31574,
+            "name": "GLOBALSTAR M072",
+            "pairs": 861
+          },
+          {
+            "noradId": 37192,
+            "name": "GLOBALSTAR M075",
+            "pairs": 861
+          },
+          {
+            "noradId": 37193,
+            "name": "GLOBALSTAR M073",
+            "pairs": 861
+          },
+          {
+            "noradId": 37740,
+            "name": "GLOBALSTAR M088",
+            "pairs": 861
+          },
+          {
+            "noradId": 37742,
+            "name": "GLOBALSTAR M085",
+            "pairs": 861
+          },
+          {
+            "noradId": 37743,
+            "name": "GLOBALSTAR M081",
+            "pairs": 861
+          },
+          {
+            "noradId": 38043,
+            "name": "GLOBALSTAR M092",
+            "pairs": 861
+          },
+          {
+            "noradId": 38044,
+            "name": "GLOBALSTAR M090",
+            "pairs": 861
+          },
+          {
+            "noradId": 39072,
+            "name": "GLOBALSTAR M097",
+            "pairs": 861
+          },
+          {
+            "noradId": 60079,
+            "name": "KINEIS-1B",
+            "pairs": 861
+          },
+          {
+            "noradId": 60081,
+            "name": "KINEIS-1C",
+            "pairs": 861
+          },
+          {
+            "noradId": 60082,
+            "name": "KINEIS-1D",
+            "pairs": 861
+          },
+          {
+            "noradId": 60083,
+            "name": "KINEIS-1E",
+            "pairs": 861
+          },
+          {
+            "noradId": 60084,
+            "name": "KINEIS-1A",
+            "pairs": 861
+          },
+          {
+            "noradId": 61220,
+            "name": "KINEIS-3C",
+            "pairs": 861
+          },
+          {
+            "noradId": 61221,
+            "name": "KINEIS-3D",
+            "pairs": 861
+          },
+          {
+            "noradId": 61223,
+            "name": "KINEIS-3A",
+            "pairs": 861
+          },
+          {
+            "noradId": 61224,
+            "name": "KINEIS-3B",
+            "pairs": 861
+          },
+          {
+            "noradId": 62081,
+            "name": "KINEIS-5C",
+            "pairs": 861
+          },
+          {
+            "noradId": 62082,
+            "name": "KINEIS-5D",
+            "pairs": 861
+          },
+          {
+            "noradId": 62083,
+            "name": "KINEIS-5E",
+            "pairs": 861
+          },
+          {
+            "noradId": 62085,
+            "name": "KINEIS-5B",
+            "pairs": 861
+          }
+        ]
+      },
+      "seconds": 50
     }
   }
 }

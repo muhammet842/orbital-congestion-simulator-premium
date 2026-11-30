@@ -4,9 +4,11 @@ import {
   compareTles,
   distinctTlesByObject,
   epochFromLine1,
+  firstAgeOver,
   isPlausiblePosition,
   orbitGroups,
   parseThreeLine,
+  percentBelow,
   quantile,
   splitDifference,
   summarize,
@@ -142,5 +144,26 @@ describe('statistics', () => {
     expect(s.outliers).toBe(1); // 100 is a "manoeuvre"
     expect(s.mean).toBe(22);
     expect(s.std).toBeCloseTo(Math.sqrt(((1 - 22) ** 2 + (2 - 22) ** 2 + (3 - 22) ** 2 + (4 - 22) ** 2 + 78 ** 2) / 4), 9);
+  });
+});
+
+describe('3 km threshold helpers', () => {
+  it('gives the share of values strictly below the limit', () => {
+    expect(percentBelow([1, 2, 3, 4], 3)).toBe(50); // 3 itself is not below 3 km
+    expect(percentBelow([0.5], 3)).toBe(100);
+    expect(percentBelow([], 3)).toBeNaN();
+  });
+
+  it('finds the first age whose median passes the limit, and the age before it', () => {
+    const medians = [
+      { age: '0', median: 0.1 },
+      { age: '1', median: 0.9 },
+      { age: '2', median: 2.9 },
+      { age: '3', median: 3.4 },
+      { age: '4', median: 2.0 }, // a later dip does not move the crossing
+    ];
+    expect(firstAgeOver(medians, 3)).toEqual({ firstOver: medians[3], lastUnder: medians[2] });
+    expect(firstAgeOver([{ age: '0', median: 5 }], 3)).toEqual({ firstOver: { age: '0', median: 5 }, lastUnder: null });
+    expect(firstAgeOver(medians.slice(0, 3), 3)).toEqual({ firstOver: null, lastUnder: medians[2] });
   });
 });
