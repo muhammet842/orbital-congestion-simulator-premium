@@ -22,6 +22,7 @@ import {
 import { t } from '../../i18n/i18n';
 import { escapeHtml } from '../escapeHtml';
 import { formatNumber } from '../../i18n/format';
+import type { ConjunctionEvent } from '../../types';
 
 const SORT_MODES: ConjunctionSortMode[] = ['time', 'criticality'];
 
@@ -234,8 +235,22 @@ function updateConjunctionAlertTexts(
   });
 }
 
-/** Tick countdowns without remounting cards (and refresh empty/scanning copy). */
-function refreshConjunctionCountdowns(container: HTMLElement): void {
+/**
+ * True when the mounted cards are the visible events, in the same order. Counting
+ * them is not enough: when an event's CPA passes, it leaves the list and the next
+ * one moves in, so the count stays the same while every card's event changes.
+ */
+function mountedCardsMatch(listEl: Element, visible: readonly ConjunctionEvent[]): boolean {
+  const cards = listEl.querySelectorAll<HTMLElement>('.conjunction-alert[data-session-key]');
+  return cards.length === visible.length && visible.every((c, i) => cards[i].dataset.sessionKey === conjunctionSessionKey(c));
+}
+
+/**
+ * Tick countdowns without remounting cards (and refresh empty/scanning copy).
+ * When the visible events changed, remount instead: updating only the texts would
+ * leave each card's event key and highlight on an event it no longer shows.
+ */
+export function refreshConjunctionCountdowns(container: HTMLElement): void {
   const listEl = container.querySelector('#conjunction-list');
   if (!listEl) return;
   const { conjunctions } = getState();
@@ -245,11 +260,7 @@ function refreshConjunctionCountdowns(container: HTMLElement): void {
   }
   const visible = getVisibleConjunctions();
   displayedConjunctions = visible;
-  if (visible.length === 0) {
-    renderConjunctions(container);
-    return;
-  }
-  if (listEl.querySelectorAll('.conjunction-alert').length !== visible.length) {
+  if (visible.length === 0 || !mountedCardsMatch(listEl, visible)) {
     renderConjunctions(container);
     return;
   }

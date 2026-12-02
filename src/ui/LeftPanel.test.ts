@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { initLeftPanel } from './LeftPanel';
+import { refreshConjunctionCountdowns } from './leftPanel/closeApproachList';
+import { conjunctionSessionKey } from '../orbital/conjunction';
 import { setState } from '../state/appState';
 import type { ConjunctionEvent, TrackedObject } from '../types';
 
@@ -253,6 +255,46 @@ describe('renderConjunctions — predicted (future) close approaches', () => {
 
     document.body.removeChild(container);
     setState({ conjunctions: [], conjunctionHiddenCount: 0 });
+  });
+
+  it('keeps the highlight and each card on its own event when a passed event leaves the list', () => {
+    // Six events 10 s apart; five are shown. When the first one's CPA passes, it
+    // leaves the list and the sixth moves in, so the number of cards stays five.
+    const events = Array.from({ length: 6 }, (_, i) => ({
+      ...makeFutureConjunction((i + 1) * 10_000),
+      objectA: `SAT-${i}A`,
+      objectB: `SAT-${i}B`,
+      noradIdA: 100 + i,
+      noradIdB: 200 + i,
+      indexA: 2 * i,
+      indexB: 2 * i + 1,
+    }));
+    const watched = events[2];
+    setState({ conjunctions: events, conjunctionHiddenCount: 0, selectedConjunctionSessionKey: conjunctionSessionKey(watched) });
+
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    initLeftPanel(container);
+    const cards = () => [...container.querySelectorAll<HTMLElement>('.conjunction-alert')];
+    const activeText = () => container.querySelector('.conjunction-alert--active')?.textContent ?? '';
+    expect(cards()).toHaveLength(5);
+    expect(activeText()).toContain('SAT-2A');
+
+    vi.setSystemTime(Date.now() + 12_000); // the first event's CPA is now 2 s past
+    refreshConjunctionCountdowns(container);
+
+    expect(cards()).toHaveLength(5);
+    expect(cards()[0].textContent).toContain('SAT-1A');
+    // The highlight stays on the watched event, not on the card that now sits in its old place.
+    expect(activeText()).toContain('SAT-2A');
+    // Every card's key (what a click opens) is the event its text shows.
+    for (const card of cards()) {
+      const event = events.find((e) => conjunctionSessionKey(e) === card.dataset.sessionKey);
+      expect(card.textContent).toContain(event?.objectA ?? 'missing');
+    }
+
+    document.body.removeChild(container);
+    setState({ conjunctions: [], conjunctionHiddenCount: 0, selectedConjunctionSessionKey: null });
   });
 
   it('keeps alert countdowns on the global clock while verifying a selected CPA', () => {
