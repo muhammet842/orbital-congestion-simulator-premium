@@ -46,10 +46,11 @@ The reference outputs were made in the **"afspc" (`'a'`) operation mode with the
 | Measure | Result |
 |---|---|
 | Test cases | 33 (666 points) |
-| Difference under 1 mm (the app's `'i'` mode) | **32 / 33**; largest difference 0.008 mm |
-| Difference under 1 mm (`'a'` mode diagnostic) | **33 / 33**; largest difference 0.008 mm |
-| Largest velocity difference (32 cases) | 0.001 mm/s |
-| satellite.js stops where the reference stops | **33 / 33** |
+| Comparable cases | **32 / 33**; 33334 not measured (no point to compare, see below) |
+| Difference under 1 mm (the app's `'i'`, "improved", mode) | **31 of the 32** comparable cases; largest difference 0.008 mm. 23599: at most 964 m |
+| Difference under 1 mm (`'a'`, "afspc", mode diagnostic) | **32 of the 32** comparable cases, 23599 included; largest difference 0.008 mm |
+| Largest velocity difference (the 31 cases under 1 mm) | 0.001 mm/s |
+| Error behaviour | The reference stops early with an error in **7** cases; satellite.js reports an error at the same point in **all 7**. In the other **26** cases, satellite.js computes every point the reference computed, without an error. |
 | Distance between the two references | at most 0.081 mm |
 
 **The only different case: 23599 (ARIANE 42P+3 R/B).** Test note: *"Lyddane bug at > 280.5 min"*. The difference starts after minute 420 and reaches at most 964 m. In the `'a'` mode it drops to 0.008 mm. So the difference is not a calculation error: it comes from the known Lyddane behaviour in certain deep-space orbits, which Vallado et al. fixed in the "improved" mode. The reference shows the old behaviour, satellite.js the fixed one.
@@ -66,7 +67,9 @@ The reference outputs were made in the **"afspc" (`'a'`) operation mode with the
 | 33334 | 1 / 1,441 (epoch line only) | at the start (while reading the TLE) | 3 |
 | 20413 (2nd case) | 70 / 222 | 1,844,345 | 6 |
 
-Error codes (Vallado et al. and satellite.js): **1** mean elements invalid (eccentricity ≥ 1 or semi-major axis too small) · **3** perturbed elements with eccentricity outside 0–1 · **4** semi-latus rectum negative · **6** the object has decayed. For 33334, the reference program stops after writing the epoch line, while satellite.js reports the same error (3) when reading the TLE and returns no position.
+Error codes (Vallado et al. and satellite.js): **1** mean elements invalid (eccentricity ≥ 1 or semi-major axis too small) · **3** perturbed elements with eccentricity outside 0–1 · **4** semi-latus rectum negative · **6** the object has decayed. For 33334, the reference program stops after writing the epoch line, while satellite.js reports the same error (3) when reading the TLE and returns no position. So 33334 has **no point to compare**: it is "not measured" (`measured = no` in `summary.csv`, its difference columns empty) and is left out of the "under 1 mm" counts; its error behaviour still counts.
+
+**20413 appears twice** (cases 10 and 33) on purpose: Vallado et al.'s test set runs the same TLE over two time spans, 1,440–4,320 min (the Lyddane switch-over) and 1,844,000–1,845,100 min (a very long propagation that ends in decay), and both reference outputs list it twice.
 
 ## Reading the results
 
@@ -80,7 +83,7 @@ Error codes (Vallado et al. and satellite.js): **1** mean elements invalid (ecce
 |---|---|
 | [`lib.mjs`](lib.mjs) | Reading the test and reference files, comparing with satellite.js, checking the error behaviour. |
 | [`run.mjs`](run.mjs) | Runs the comparison and writes CSV and JSON. |
-| [`lib.test.ts`](lib.test.ts) | The same checks as tests: 32 cases within 1 mm (all but 23599), all 33 in the `'a'` mode, an error in all 7 early stops. |
+| [`lib.test.ts`](lib.test.ts) | The same checks as tests: 33334 the only case with no point to compare, 31 of the 32 comparable cases within 1 mm (all but 23599), all 32 in the `'a'` mode, an error in all 7 early stops. |
 
 ## References
 

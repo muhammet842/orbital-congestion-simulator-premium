@@ -32,6 +32,10 @@ async function main() {
     const afspc = compareCase(c, matlab[i], 'a');
     const stop = errorAfterReference(c, matlab[i]);
     const appStopsSame = app.stoppedAt === null || (app.stoppedAt.minutes === 0 && app.initError !== 0);
+    // A case with no point to compare (33334: both programs stop at the epoch) is
+    // "not measured": its difference columns stay empty instead of reading 0.
+    const measured = app.points.length > 0;
+    const maxMm = (list, key) => (measured ? mm(maxOf(list, key)) : '');
     summary.push({
       case: i + 1,
       norad_id: c.noradId,
@@ -39,10 +43,11 @@ async function main() {
       times_planned: caseTimes(c).length,
       reference_points: matlab[i].points.length,
       compared_points: app.points.length,
-      max_position_diff_mm: mm(maxOf(app.points, 'dr')),
-      max_velocity_diff_mm_s: mm(maxOf(app.points, 'dv')),
-      max_position_diff_mm_vs_fortran: mm(maxOf(appFortran.points, 'dr')),
-      max_position_diff_mm_afspc_mode: mm(maxOf(afspc.points, 'dr')),
+      measured: measured ? 'yes' : 'no',
+      max_position_diff_mm: maxMm(app.points, 'dr'),
+      max_velocity_diff_mm_s: maxMm(app.points, 'dv'),
+      max_position_diff_mm_vs_fortran: maxMm(appFortran.points, 'dr'),
+      max_position_diff_mm_afspc_mode: maxMm(afspc.points, 'dr'),
       reference_stops_early: stop ? 'yes' : 'no',
       satellitejs_error_after_reference: stop ? stop.satelliteJsError : '',
       satellitejs_error_at_start: app.initError || '',
@@ -63,21 +68,30 @@ async function main() {
     await readFile(join(HERE, '..', '..', 'node_modules', 'satellite.js', 'package.json'), 'utf8'),
   );
   const agreement = referenceAgreement(matlab, fortran);
+  // Counts are over the comparable cases only: a case without points is not "within 1 mm".
+  const comparable = summary.filter((r) => r.measured === 'yes');
+  const within1mm = comparable.filter((r) => Number(r.max_position_diff_mm) < 1);
+  const stopsEarly = summary.filter((r) => r.reference_stops_early === 'yes');
   const totals = {
     cases: cases.length,
+    comparableCases: comparable.length,
+    notMeasured: summary.filter((r) => r.measured !== 'yes').map((r) => r.norad_id),
     comparedPoints: points.length,
     skippedReferenceRows: { matlab: matlab.reduce((s, b) => s + b.skipped, 0), fortran: fortran.reduce((s, b) => s + b.skipped, 0) },
     referencesAgreeWithinMm: Number(mm(agreement.maxPositionKm)),
     referencesAgreeWithinMmPerS: Number(mm(agreement.maxVelocityKmS)),
-    casesWithin1mm: summary.filter((r) => Number(r.max_position_diff_mm) < 1).length,
-    casesWithin1mmInAfspcMode: summary.filter((r) => Number(r.max_position_diff_mm_afspc_mode) < 1).length,
+    casesWithin1mm: within1mm.length,
+    casesWithin1mmInAfspcMode: comparable.filter((r) => Number(r.max_position_diff_mm_afspc_mode) < 1).length,
+    maxVelocityDiffMmPerSWithin1mm: Math.max(...within1mm.map((r) => Number(r.max_velocity_diff_mm_s))),
+    referenceStopsEarly: stopsEarly.length,
+    satelliteJsStopsWhereReferenceStopsEarly: stopsEarly.filter((r) => r.stops_where_reference_stops === 'yes').length,
     casesStoppingWhereReferenceStops: summary.filter((r) => r.stops_where_reference_stops === 'yes').length,
     satelliteJs: `${satelliteJsVersion} (twoline2satrec: opsmode i, WGS-72)`,
     reference: 'Vallado et al. (2006), AIAA 2006-6753: MATLAB output tmatverDec2015.out (opsmode a, WGS-72), cross-checked with tforverf.out',
   };
   await writeFile(join(OUT, 'totals.json'), `${JSON.stringify(totals, null, 2)}\n`);
   console.log(JSON.stringify(totals, null, 2));
-  for (const r of summary.filter((x) => Number(x.max_position_diff_mm) >= 1)) {
+  for (const r of comparable.filter((x) => Number(x.max_position_diff_mm) >= 1)) {
     console.log(`case ${r.case} (${r.norad_id}): ${r.max_position_diff_mm} mm in mode i, ${r.max_position_diff_mm_afspc_mode} mm in mode a`);
   }
 }
