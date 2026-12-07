@@ -39,14 +39,22 @@ describe('reading the verification files', () => {
 
 describe('satellite.js against Vallado et al. (2006)', () => {
   const maxDiff = (r: { points: { dr: number }[] }) => Math.max(0, ...r.points.map((p) => p.dr));
+  // Only cases with at least one point to compare count; 33334 has none.
+  const comparable = cases.map((c, i) => ({ c, i })).filter(({ c, i }) => compareCase(c, matlab[i], 'i').points.length > 0);
 
-  it('agrees within 1 mm in every case in the app’s mode, except 23599 (the documented Lyddane fix)', () => {
-    const over = cases.filter((c, i) => maxDiff(compareCase(c, matlab[i], 'i')) >= MM).map((c) => c.noradId);
+  it('has exactly one case with no point to compare: 33334, which both programs stop at the epoch', () => {
+    const notMeasured = cases.filter((c, i) => compareCase(c, matlab[i], 'i').points.length === 0).map((c) => c.noradId);
+    expect(notMeasured).toEqual([33334]);
+    expect(comparable).toHaveLength(32);
+  });
+
+  it('agrees within 1 mm in every comparable case in the app’s mode, except 23599 (the documented Lyddane fix)', () => {
+    const over = comparable.filter(({ c, i }) => maxDiff(compareCase(c, matlab[i], 'i')) >= MM).map(({ c }) => c.noradId);
     expect(over).toEqual([23599]);
   });
 
-  it('agrees within 1 mm in every case, 23599 included, when switched to the reference’s afspc mode', () => {
-    cases.forEach((c, i) => expect(maxDiff(compareCase(c, matlab[i], 'a'))).toBeLessThan(MM));
+  it('agrees within 1 mm in every comparable case, 23599 included, when switched to the reference’s afspc mode', () => {
+    comparable.forEach(({ c, i }) => expect(maxDiff(compareCase(c, matlab[i], 'a'))).toBeLessThan(MM));
   });
 
   it('reports an error at the next time wherever the reference program stopped early', () => {
