@@ -61,7 +61,7 @@ In this work the AI wrote the scripts, ran the measurements on the author's comp
 ## How the results were checked
 
 - **Automated tests:** unit tests (Vitest); browser tests (Playwright); lint, type checking and a build on every change. The same checks run on GitHub for every PR.
-- **Verification against an independent reference:** the app's SGP4 library agrees within 1 mm with 32 of the 33 test cases published with Vallado et al. (2006); the source of the difference in the remaining case is shown ([`research/sgp4-verify/`](../research/sgp4-verify/README.md)).
+- **Verification against an independent reference:** the app's SGP4 library agrees within 1 mm with 31 of the 32 comparable test cases published with Vallado et al. (2006); the source of the difference in the remaining case is shown ([`research/sgp4-verify/`](../research/sgp4-verify/README.md)).
 - **Reproducibility:** every measurement can be rerun with one command and gives the same results with the same data. The data sources and file hashes (SHA-256) are given in the documents.
 - **Manual checks:** interface changes were tried in a browser at phone and desktop sizes, and screenshots were reviewed.
 - **The AI's mistakes:** the AI also made mistakes while working, and some were caught in review. Examples: the protocol giving the wrong GPS warning threshold for Spotter (20 m, while the code uses 80 m), due north written as "360.00°", a measurement flag lost when the address changed, and a meaningless error value produced for an unplanned case (the spirit level). All were fixed.
