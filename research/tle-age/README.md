@@ -25,7 +25,7 @@ The archive holds daily copies of the public catalog published by CelesTrak (see
 
 | Period | Days | Catalogs | Objects | Note |
 |---|---|---|---|---|
-| **Main** | 2026-10-19 → 2026-11-29 | 39 of 42 days | 28,462 | Full catalog (~28,000 objects). Missing: 21 October, 23 October, 25 November. |
+| **Main** | 2026-10-19 → 2026-11-29 | 39 of 42 days | 28,462 | The app's full catalog (~28,000 objects; what it leaves out: [Data source](../../README.md#data-source)). Missing: 21 October, 23 October, 25 November. |
 | **Early** (reported separately) | 2026-07-03 → 2026-10-18 | 47 | 17,159 | ~10,000–12,000-object catalog; every 3–4 days in July–August, nothing on 1–19 September. |
 
 The two periods are never mixed: the catalog's choice of objects differs, so each is measured on its own.
