@@ -324,7 +324,12 @@ export class SceneManager {
           this.lastEventReplayId = selectedEventId;
           startEventReplay(selectedEventId, collisionTimeMs);
           this.eventReplayVisuals.setup(event, collisionTimeMs);
-          this._eventReplayStarted = comingFromReplay;
+          // Fly in on every new event, also when coming straight from another
+          // replay. Following alone only slides the camera from the previous
+          // pair and keeps its old heading, so the new impact could end up off
+          // screen (e.g. USA-193 after Cosmos 1408) and each event's view
+          // depended on which event came before it.
+          this._eventReplayStarted = false;
 
           if (!comingFromReplay) {
             if (!comingFromConjunction) this.cameraFly.captureGlobalView(this.camera, this.controls);
