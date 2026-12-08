@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
+import { Frustum, Matrix4, PerspectiveCamera, Points } from 'three';
 import { EventReplayVisuals } from './EventReplayVisuals';
 import { getHistoricalEvent } from '../ui/EventCards';
 import { EVENT_REPLAY_REWIND_MS } from '../state/appState';
@@ -149,6 +150,42 @@ describe('EventReplayVisuals — impact flash + debris timing', () => {
     expect(flashAfter15s).toBeLessThan(flashAtImpact);
     expect(flashAfter15s).toBeGreaterThan(0);
   });
+});
+
+describe('EventReplayVisuals — debris after switching events', () => {
+  /** Would three.js draw these points for this camera (culling included)? */
+  function drawn(points: Points, camera: PerspectiveCamera): boolean {
+    if (!points.visible) return false;
+    if (!points.frustumCulled) return true;
+    camera.updateMatrixWorld();
+    const frustum = new Frustum().setFromProjectionMatrix(
+      new Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+    );
+    return frustum.intersectsObject(points);
+  }
+
+  it.each(['cosmos-1408', 'usa-193-burnt-frost', 'kosmos-2499-breakup'])(
+    'draws %s debris after another event already spawned a cloud',
+    (eventId) => {
+      const visuals = new EventReplayVisuals();
+      const points = visuals.group.children.find((c): c is Points => c instanceof Points)!;
+
+      const firstMs = collisionMsFor('fengyun-asat');
+      visuals.setup(getHistoricalEvent('fengyun-asat')!, firstMs);
+      visuals.tick(new Date(firstMs), firstMs);
+      // The renderer computes the bounding sphere on the first frame it draws.
+      points.geometry.computeBoundingSphere();
+
+      const collisionMs = collisionMsFor(eventId);
+      visuals.setup(getHistoricalEvent(eventId)!, collisionMs);
+      const { posA } = visuals.tick(new Date(collisionMs), collisionMs)!;
+
+      const camera = new PerspectiveCamera(38, 1, 0.0001, 100);
+      camera.position.copy(posA.clone().multiplyScalar(1.3));
+      camera.lookAt(posA);
+      expect(drawn(points, camera)).toBe(true);
+    },
+  );
 });
 
 describe('EventReplayVisuals — Yunhai 1-02 two-body collision', () => {

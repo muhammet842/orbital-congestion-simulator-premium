@@ -255,6 +255,11 @@ class DebrisCloud {
     });
     this.points = new Points(geo, mat);
     this.points.visible = false;
+    // three.js computes the bounding sphere once, at the first event's impact,
+    // and never again when spawn() moves the points. Later events were then
+    // culled whenever that first spot was off screen, so their debris never
+    // showed. 160 points cost nothing to draw unculled.
+    this.points.frustumCulled = false;
 
     this.velocities = Array.from({ length: DEBRIS_COUNT }, () => {
       const theta = Math.random() * Math.PI * 2;
