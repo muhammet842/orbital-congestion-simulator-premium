@@ -1,0 +1,5 @@
+scan,sample_step_s,runtime_s,app_events_before_dedup,app_events_after_dedup,app_alerts_stored,app_hidden_count,reference_events_below_3km,captured,missed,missed_by_design,missed_other,extra,distance_diff_median_m,distance_diff_max_m,time_diff_median_ms,time_diff_max_ms,near_threshold_reference,near_threshold_reference_matched,near_threshold_app,near_threshold_app_matched_below_3km
+app-60s,60,58.0,14629,14629,60,14569,18709,14629,4080,4073,7,0,0.003,0.861,0.354,3.224,1661,687,687,687
+app-30s,30,82.4,14635,14635,60,14575,18709,14635,4074,4073,1,0,0.004,0.861,0.431,4.746,1661,688,688,688
+app-10s,10,204.6,14636,14636,60,14576,18709,14636,4073,4073,0,0,0.005,1.182,0.499,4.746,1661,688,688,688
+reference-5s,5,209.0,,,,,18709,,,,,,,,,,1661,,,

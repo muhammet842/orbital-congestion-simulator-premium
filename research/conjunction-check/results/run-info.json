@@ -1,0 +1,116 @@
+{
+  "note": "The reference uses the same TLEs and SGP4, so this measures what the app's shortcuts miss, not the true accuracy of the predictions.",
+  "commit": "519aa0870f6326d4c0d2ab4a35b098f3e6b6c3e4",
+  "commitSubject": "research: give the straight-line CPA offset to 0.1 ms in missed.csv",
+  "workingTreeCleanUnderSrc": true,
+  "command": "npm run research:conjunction-check",
+  "started": "2026-12-09T09:16:58.867Z",
+  "totalRuntimeSec": 556,
+  "satelliteJs": "7.2.0",
+  "node": "v26.13.0",
+  "machine": {
+    "cpu": "Intel(R) Core(TM) 7 230H",
+    "logicalCores": 16,
+    "memoryGb": 17,
+    "os": "win32 10.0.26300"
+  },
+  "catalog": {
+    "archiveFile": "tle-2026-11-03.3le.gz",
+    "archiveSha256": "210680ffba074079ae8ba15f0b732f1cd34cdcd24bceae725ce5b04231c775fa",
+    "categoriesAndFetchTime": "data/catalog-2026-11-03.json (from data-branch commit 7ea6dd1cacf59bf9ae11d6cf7005d43501ef07ce)",
+    "fetchedAt": "2026-11-03T11:00:58.408Z",
+    "tles": 28294,
+    "objectsAfterAppSetup": 28284,
+    "skippedByAppSetup": 1,
+    "screenable": 26261
+  },
+  "start": "2026-11-03T12:00:00Z",
+  "horizonHours": 24,
+  "parameters": {
+    "archiveFile": "tle-2026-11-03.3le.gz",
+    "catalogMeta": "data/catalog-2026-11-03.json",
+    "start": "2026-11-03T12:00:00Z",
+    "horizonMs": 86400000,
+    "appStepsSec": [
+      60,
+      30,
+      10
+    ],
+    "thresholdKm": 3,
+    "reference": {
+      "stepSec": 5,
+      "maxRelSpeedKmS": 22.38,
+      "marginKm": 5,
+      "toleranceMs": 0.001,
+      "recordKm": 3.05
+    },
+    "matchToleranceMs": 60000,
+    "nearThresholdKm": [
+      2.95,
+      3.05
+    ],
+    "appMaxStoredAlerts": 30,
+    "appDetectionRadiusKm": {
+      "60s": 498,
+      "30s": 258,
+      "10s": 98
+    },
+    "appScreenKm": 8,
+    "referenceRadiusKm": 63.949999999999996
+  },
+  "reference": {
+    "runtimeSec": 209,
+    "workers": 14,
+    "eventsUnderRecordKm": 19525,
+    "eventsUnder3Km": 18709,
+    "designExclusionFlags": {
+      "pair-keeps-closest-only": 3741,
+      "co-orbiting": 332
+    },
+    "samples": 17281,
+    "propagations": 454551649,
+    "propagationFailures": 0,
+    "maxSpeedKmS": 10.46878067501293,
+    "pairsWithinRadius": 26582973,
+    "discreteMinima": 8511209,
+    "refineEvaluations": 612807048,
+    "minimaAtEdge": 0,
+    "minimaWithMissingNeighbour": 0,
+    "duplicatesMerged": 0
+  },
+  "app": [
+    {
+      "sampleStepSec": 60,
+      "runtimeSec": 58,
+      "eventsBeforeDedup": 14629,
+      "eventsAfterDedup": 14629,
+      "storedAlerts": 60,
+      "hiddenCount": 14569,
+      "captured": 14629,
+      "missed": 4080,
+      "extra": 0
+    },
+    {
+      "sampleStepSec": 30,
+      "runtimeSec": 82.4,
+      "eventsBeforeDedup": 14635,
+      "eventsAfterDedup": 14635,
+      "storedAlerts": 60,
+      "hiddenCount": 14575,
+      "captured": 14635,
+      "missed": 4074,
+      "extra": 0
+    },
+    {
+      "sampleStepSec": 10,
+      "runtimeSec": 204.6,
+      "eventsBeforeDedup": 14636,
+      "eventsAfterDedup": 14636,
+      "storedAlerts": 60,
+      "hiddenCount": 14576,
+      "captured": 14636,
+      "missed": 4073,
+      "extra": 0
+    }
+  ]
+}
