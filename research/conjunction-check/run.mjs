@@ -278,7 +278,7 @@ function diagnoseMiss(ev, objects, startMs, stepSec, appEventsOfPair) {
     const parts = [`sample ${iso(tm)}: range ${range.toFixed(2)} km`];
     if (range > radius) parts.push(`outside ${radius} km net`);
     else if (w < CROSSING_MIN_REL_VELOCITY_KM_S) parts.push('co-orbiting at sample');
-    else if (Math.abs(tauSec) > stepSec / 2) parts.push(`linear CPA ${tauSec.toFixed(1)} s away (outside ±${stepSec / 2} s)`);
+    else if (Math.abs(tauSec) > stepSec / 2) parts.push(`linear CPA ${tauSec.toFixed(4)} s away (outside ±${stepSec / 2} s)`);
     else if (missKm > UPCOMING_SCREEN_KM) parts.push(`linear miss ${missKm.toFixed(2)} km > ${UPCOMING_SCREEN_KM} km screen`);
     else {
       const cpa = solveClosestApproach(satA, satB, tm + tauSec * 1000);
