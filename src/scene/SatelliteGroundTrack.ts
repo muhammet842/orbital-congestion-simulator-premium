@@ -187,12 +187,29 @@ export class SatelliteGroundTrack {
       return;
     }
 
-    // Throttle: recompute every 30 simulation seconds
+    // Throttle: recompute the track line every 30 simulation seconds
     const key = `${selectedIndex}|${Math.floor(date.getTime() / 30_000)}`;
-    if (key === this.lastUpdateKey && this.group.visible) return;
-    this.lastUpdateKey = key;
+    if (key !== this.lastUpdateKey || !this.group.visible) {
+      this.lastUpdateKey = key;
+      this.buildTrack(obj, date);
+    }
 
-    this.buildTrack(obj, date);
+    // The sub-satellite dot follows the object every frame (one SGP4 call).
+    // Tied to the 30 s rebuild, it lagged up to ~225 km behind a LEO object.
+    this.placeDot(obj, date);
+    this.group.visible = this.activeLines.length > 0 || this.currentDot.visible;
+  }
+
+  private placeDot(obj: TrackedObject, date: Date): void {
+    const res = propagateObject(obj.satrec, date);
+    if (!res) {
+      this.currentDot.visible = false;
+      return;
+    }
+    this.currentDot.position.copy(
+      eciToEarthLocal(res.positionEci.x, res.positionEci.y, res.positionEci.z, gstime(date)),
+    );
+    this.currentDot.visible = true;
   }
 
   private buildTrack(obj: TrackedObject, date: Date): void {
@@ -215,7 +232,6 @@ export class SatelliteGroundTrack {
 
     // Collect sub-satellite points in Earth-local coordinates
     const pts: Vector3[] = [];
-    let dotPt: Vector3 | null = null;
 
     for (let i = 0; i <= samples; i++) {
       const t = new Date(date.getTime() + (i / samples) * totalMs);
@@ -230,21 +246,9 @@ export class SatelliteGroundTrack {
         gmst,
       );
       pts.push(pt);
-      if (i === 0) dotPt = pt;
     }
 
-    // Place sub-satellite dot at current position
-    if (dotPt) {
-      this.currentDot.position.copy(dotPt);
-      this.currentDot.visible = true;
-    } else {
-      this.currentDot.visible = false;
-    }
-
-    if (pts.length < 2) {
-      this.group.visible = false;
-      return;
-    }
+    if (pts.length < 2) return;
 
     const segments = splitOnLargeGaps(pts).map((seg) => densifySpherePolyline(seg));
 
@@ -274,8 +278,6 @@ export class SatelliteGroundTrack {
       this.group.add(line);
       this.activeLines.push(line);
     }
-
-    this.group.visible = this.activeLines.length > 0 || this.currentDot.visible;
   }
 
   /** Hard-clear on deselect or replay start. */

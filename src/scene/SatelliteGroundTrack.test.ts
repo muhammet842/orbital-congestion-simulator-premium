@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { Vector3 } from 'three';
+import { Mesh, Vector3 } from 'three';
+import { gstime, twoline2satrec } from 'satellite.js';
+import { propagateObject } from '../orbital/propagator';
+import type { TrackedObject } from '../types';
 import {
   densifySpherePolyline,
+  eciToEarthLocal,
+  SatelliteGroundTrack,
   GAP_BREAK,
   groundTrackSampleCount,
   GT_LIFT,
@@ -77,5 +82,36 @@ describe('slerpOnSphere', () => {
     const b = new Vector3(0, GT_LIFT, 0);
     expect(slerpOnSphere(a, b, 0, GT_LIFT).distanceTo(a)).toBeLessThan(1e-9);
     expect(slerpOnSphere(a, b, 1, GT_LIFT).distanceTo(b)).toBeLessThan(1e-9);
+  });
+});
+
+describe('SatelliteGroundTrack sub-satellite dot', () => {
+  const satrec = twoline2satrec(
+    '1 25544U 98067A   19156.50900463  .00003075  00000-0  59442-4 0  9992',
+    '2 25544  51.6433  59.2583 0008217  16.4489 347.6017 15.51174618173442',
+  );
+  const iss = { satrec, layer: 'LEO' } as unknown as TrackedObject;
+
+  function dotAt(track: SatelliteGroundTrack): Vector3 {
+    const dot = track.group.children.find((c): c is Mesh => c instanceof Mesh)!;
+    expect(dot.visible).toBe(true);
+    return dot.position.clone();
+  }
+
+  function expectedAt(date: Date): Vector3 {
+    const res = propagateObject(satrec, date)!;
+    return eciToEarthLocal(res.positionEci.x, res.positionEci.y, res.positionEci.z, gstime(date));
+  }
+
+  it('follows the object within one 30 s track rebuild window', () => {
+    const track = new SatelliteGroundTrack();
+    const start = new Date('2019-06-05T12:00:00Z');
+    track.update(0, [iss], start);
+
+    for (const seconds of [1, 10, 25]) {
+      const later = new Date(start.getTime() + seconds * 1000);
+      track.update(0, [iss], later);
+      expect(dotAt(track).distanceTo(expectedAt(later))).toBeLessThan(1e-9);
+    }
   });
 });
