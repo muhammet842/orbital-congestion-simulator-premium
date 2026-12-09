@@ -36,7 +36,8 @@
     "research:perf-browser": "node research/perf/browser-bench.mjs",
     "research:sgp4-verify": "node research/sgp4-verify/run.mjs",
     "research:spotter-direction": "node --import ./research/perf/register-ts.mjs research/spotter/true-direction.mjs",
-    "research:spotter-analyze": "node --import ./research/perf/register-ts.mjs research/spotter/analyze.mjs"
+    "research:spotter-analyze": "node --import ./research/perf/register-ts.mjs research/spotter/analyze.mjs",
+    "research:conjunction-check": "node --import ./research/conjunction-check/register-ts.mjs research/conjunction-check/run.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
