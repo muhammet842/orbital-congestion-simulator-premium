@@ -4,9 +4,7 @@ import {
   Group,
   Line,
   LineBasicMaterial,
-  Mesh,
-  MeshBasicMaterial,
-  SphereGeometry,
+  type Mesh,
   Vector3,
 } from 'three';
 import type { SatRec } from 'satellite.js';
@@ -140,29 +138,19 @@ export function densifySpherePolyline(
   return out;
 }
 
+/**
+ * The path over the ground ahead of the selected object. The point right
+ * below it is drawn by SelectionMarker, so this adds no marker of its own.
+ */
 export class SatelliteGroundTrack {
   readonly group: Group;
   private readonly activeLines: Line[] = [];
-  private readonly currentDot: Mesh;
   private lastUpdateKey = '';
 
   constructor() {
     this.group = new Group();
     this.group.renderOrder = 2;
     this.group.visible = false;
-
-    this.currentDot = new Mesh(
-      new SphereGeometry(0.0055, 8, 6),
-      new MeshBasicMaterial({
-        color: 0x22d3ee,
-        toneMapped: false,
-        depthTest: true,
-        depthWrite: true,
-      }),
-    );
-    this.currentDot.renderOrder = 3;
-    this.currentDot.visible = false;
-    this.group.add(this.currentDot);
   }
 
   /** Attach to the Earth mesh so the group inherits Earth's rotation automatically. */
@@ -187,29 +175,13 @@ export class SatelliteGroundTrack {
       return;
     }
 
-    // Throttle: recompute the track line every 30 simulation seconds
+    // Throttle: recompute every 30 simulation seconds
     const key = `${selectedIndex}|${Math.floor(date.getTime() / 30_000)}`;
-    if (key !== this.lastUpdateKey || !this.group.visible) {
-      this.lastUpdateKey = key;
-      this.buildTrack(obj, date);
-    }
+    if (key === this.lastUpdateKey && this.group.visible) return;
+    this.lastUpdateKey = key;
 
-    // The sub-satellite dot follows the object every frame (one SGP4 call).
-    // Tied to the 30 s rebuild, it lagged up to ~225 km behind a LEO object.
-    this.placeDot(obj, date);
-    this.group.visible = this.activeLines.length > 0 || this.currentDot.visible;
-  }
-
-  private placeDot(obj: TrackedObject, date: Date): void {
-    const res = propagateObject(obj.satrec, date);
-    if (!res) {
-      this.currentDot.visible = false;
-      return;
-    }
-    this.currentDot.position.copy(
-      eciToEarthLocal(res.positionEci.x, res.positionEci.y, res.positionEci.z, gstime(date)),
-    );
-    this.currentDot.visible = true;
+    this.buildTrack(obj, date);
+    this.group.visible = this.activeLines.length > 0;
   }
 
   private buildTrack(obj: TrackedObject, date: Date): void {
@@ -222,7 +194,6 @@ export class SatelliteGroundTrack {
     this.activeLines.length = 0;
 
     const color = LAYER_COLORS[obj.layer] ?? 0x22d3ee;
-    (this.currentDot.material as MeshBasicMaterial).color.setHex(color);
 
     const periodMs = getOrbitalPeriodMs(obj.satrec);
     // LEO/HEO: 1.5 orbits forward; MEO: 1.0; GEO: 1.0 (analemma)
@@ -284,6 +255,5 @@ export class SatelliteGroundTrack {
   clear(): void {
     this.group.visible = false;
     this.lastUpdateKey = '';
-    this.currentDot.visible = false;
   }
 }

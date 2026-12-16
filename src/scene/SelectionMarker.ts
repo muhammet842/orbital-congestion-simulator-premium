@@ -76,6 +76,10 @@ export class SelectionMarker {
       }),
     );
 
+    // Its end points move every frame, but three.js computes a line's bounding
+    // sphere only once. Culling by that old sphere hid the line when zoomed in.
+    this.line.frustumCulled = false;
+
     this.group.add(this.line, this.nadirDot, this.ring, this.dot);
     this.group.visible = false;
   }
