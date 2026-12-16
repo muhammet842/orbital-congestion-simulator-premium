@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { Mesh, Vector3 } from 'three';
-import { gstime, twoline2satrec } from 'satellite.js';
-import { propagateObject } from '../orbital/propagator';
+import { Line, Vector3 } from 'three';
+import { twoline2satrec } from 'satellite.js';
 import type { TrackedObject } from '../types';
 import {
   densifySpherePolyline,
-  eciToEarthLocal,
   SatelliteGroundTrack,
   GAP_BREAK,
   groundTrackSampleCount,
@@ -85,33 +83,25 @@ describe('slerpOnSphere', () => {
   });
 });
 
-describe('SatelliteGroundTrack sub-satellite dot', () => {
+describe('SatelliteGroundTrack', () => {
   const satrec = twoline2satrec(
     '1 25544U 98067A   19156.50900463  .00003075  00000-0  59442-4 0  9992',
     '2 25544  51.6433  59.2583 0008217  16.4489 347.6017 15.51174618173442',
   );
   const iss = { satrec, layer: 'LEO' } as unknown as TrackedObject;
 
-  function dotAt(track: SatelliteGroundTrack): Vector3 {
-    const dot = track.group.children.find((c): c is Mesh => c instanceof Mesh)!;
-    expect(dot.visible).toBe(true);
-    return dot.position.clone();
-  }
-
-  function expectedAt(date: Date): Vector3 {
-    const res = propagateObject(satrec, date)!;
-    return eciToEarthLocal(res.positionEci.x, res.positionEci.y, res.positionEci.z, gstime(date));
-  }
-
-  it('follows the object within one 30 s track rebuild window', () => {
+  it('draws only the track line: the point below the object is the selection marker\'s', () => {
     const track = new SatelliteGroundTrack();
-    const start = new Date('2019-06-05T12:00:00Z');
-    track.update(0, [iss], start);
+    track.update(0, [iss], new Date('2019-06-05T12:00:00Z'));
+    expect(track.group.visible).toBe(true);
+    expect(track.group.children.length).toBeGreaterThan(0);
+    expect(track.group.children.every((c) => c instanceof Line)).toBe(true);
+  });
 
-    for (const seconds of [1, 10, 25]) {
-      const later = new Date(start.getTime() + seconds * 1000);
-      track.update(0, [iss], later);
-      expect(dotAt(track).distanceTo(expectedAt(later))).toBeLessThan(1e-9);
-    }
+  it('hides when nothing is selected', () => {
+    const track = new SatelliteGroundTrack();
+    track.update(0, [iss], new Date('2019-06-05T12:00:00Z'));
+    track.update(null, [iss], new Date('2019-06-05T12:00:01Z'));
+    expect(track.group.visible).toBe(false);
   });
 });
