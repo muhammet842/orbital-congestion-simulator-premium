@@ -2,7 +2,7 @@
 
 AI tools were used **heavily** in building this project. This document describes honestly which tools were used, when, for which work, and how the results were checked. The git history was never rewritten; the traces of AI use (commit trailers, the `.cursor/rules/` files) remain in the repository as they are.
 
-*Last updated: 9 November 2026.*
+*Last updated: 18 December 2026.*
 
 ## Tools and periods
 
@@ -16,7 +16,7 @@ AI tools were used **heavily** in building this project. This document describes
 At the author's request, Claude Code stopped adding the "Generated with Claude Code" note to PR descriptions from PR #13 (14 October 2026), and the `Co-Authored-By: Claude` line to commits after 15 October 2026. So the git history shows **less** of the AI's contribution than there really is:
 
 - **PR #44 onwards** were made with Claude Code. The code, tests, commit messages and PR descriptions were written by Claude Code, then read and merged by the author.
-- **PR #13 – #43** are from the same period and the same way of working. ☐ *(To be confirmed by the author: which of them were made with Claude Code.)*
+- **PR #13 – #43** were made with Claude Code in the same way, except the Dependabot PRs listed below.
 - The Dependabot PRs (#24–#31, #48–#51, #68) are automatic dependency updates, opened by a GitHub tool, not by AI.
 - The daily data commits (`github-actions[bot]`, 61 commits) come from an automated workflow.
 
@@ -26,8 +26,8 @@ At the author's request, Claude Code stopped adding the "Generated with Claude C
 
 ### The application
 
-- **Most of the code** was written with AI tools ☐ *(to be confirmed or corrected by the author: the parts written by hand or rewritten)*: the interface, the 3D scene (Three.js), position calculation with SGP4, the 24-hour close-approach sweep and the Web Workers, the Kessler projection, the Satellite Radio panel, Spotter, the launch list, the daily data workflow, CI and tests. How they work: [`docs/ARCHITECTURE.md`](ARCHITECTURE.md).
-- **Translations:** the interface texts in languages other than English (Turkish, German, Russian, Chinese) were translated by AI. ☐ *(To be confirmed by the author: which languages a native speaker has checked.)*
+- **All of the code** was written with AI tools; the author wrote no code by hand: the interface, the 3D scene (Three.js), position calculation with SGP4, the 24-hour close-approach sweep and the Web Workers, the Kessler projection, the Satellite Radio panel, Spotter, the launch list, the daily data workflow, CI and tests. How they work: [`docs/ARCHITECTURE.md`](ARCHITECTURE.md).
+- **Translations:** the interface texts in languages other than English (Turkish, German, Russian, Chinese) were translated by AI. The author has read the Turkish and English texts; the German, Russian and Chinese texts have not been checked by a native speaker.
 - **Tests:** most of the unit tests and the browser tests were written by AI.
 - **Documentation:** the README and the documents under `docs/` and `research/` were written by AI.
 
@@ -43,6 +43,7 @@ Following a task list set by the author:
 | SGP4 verification (Vallado et al. 2006 test set) | [`research/sgp4-verify/`](../research/sgp4-verify/README.md), PR #72 |
 | Spotter accuracy protocol, measurement readout and analysis | [`research/spotter/`](../research/spotter/PROTOCOL.md), PR #73 – #75 |
 | Architecture overview | [`docs/ARCHITECTURE.md`](ARCHITECTURE.md), PR #76 |
+| Close-approach sweep vs. a reference sweep | [`research/conjunction-check/`](../research/conjunction-check/README.md), PR #107 |
 
 In this work the AI wrote the scripts, ran the measurements on the author's computer and produced the result files. The method rules set by the author (for example computing TLE age from the line-1 epochs, keeping the main period apart, the extra round with CPU slowdown) are the author's own decisions. The main method choices the AI **proposed itself**, and the author approved, were:
 
@@ -55,8 +56,7 @@ In this work the AI wrote the scripts, ran the measurements on the author's comp
 
 ### Outside the code
 
-- **Feedback and draft suggestions** for project description texts and a forum announcement. The final texts are written by the author. ☐ *(To be confirmed by the author.)*
-- **Written reports about the project are not written by AI**; the author writes them.
+- **Project description texts and a forum announcement** were written by AI, because it had the deeper knowledge of the project's details.
 
 ## How the results were checked
 
